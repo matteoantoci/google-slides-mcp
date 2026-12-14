@@ -1,6 +1,6 @@
 import { google } from 'googleapis';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
@@ -9,9 +9,14 @@ import { exportPresentation } from './exportPresentation.js';
 
 const PDF_BYTES = Buffer.from('%PDF-1.7 fake deck');
 
-const exportTo = async (input: Record<string, unknown>) => {
+const brokenDownload = async function* () {
+  yield PDF_BYTES;
+  throw new Error('socket hang up');
+};
+
+const exportTo = async (input: Record<string, unknown>, data = () => Readable.from([PDF_BYTES])) => {
   const drive = google.drive({ version: 'v3' });
-  const exportMock = mock.method(drive.files, 'export', async () => ({ data: Readable.from([PDF_BYTES]) }));
+  const exportMock = mock.method(drive.files, 'export', async () => ({ data: data() }));
   const args = exportPresentation.schema.parse({ presentationId: 'deck-1', ...input });
   const result = await exportPresentation.handler({ slides: google.slides({ version: 'v1' }), drive }, args);
   return { result, exportMock };
@@ -42,6 +47,15 @@ await test('refuses to overwrite an existing file', async () => {
   await writeFile(outputPath, 'keep me');
   await assert.rejects(exportTo({ outputPath }), { code: 'EEXIST' });
   assert.equal(await readFile(outputPath, 'utf8'), 'keep me');
+});
+
+await test('removes the partial file when the download fails midway', async () => {
+  const outputPath = join(dir, 'broken.pdf');
+  await assert.rejects(
+    exportTo({ outputPath }, () => Readable.from(brokenDownload())),
+    /socket hang up/
+  );
+  await assert.rejects(stat(outputPath), { code: 'ENOENT' });
 });
 
 await test('rejects a relative output path', () => {
