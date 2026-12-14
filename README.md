@@ -53,7 +53,17 @@ claude mcp add --scope user google-slides -- node /path/to/google-slides-mcp/bui
 
 Run `claude mcp list`. The `google-slides` line shows `✔ Connected`. Tested with Claude Code 2.1.346.
 
+### omp
+
+```bash
+o2ctl mcp mount google-slides -- node /path/to/google-slides-mcp/build/index.js
+```
+
+The mount lasts for the current session. The command prints `mounted google-slides (stdio, connected): 6 tools`. Tested with omp 19.6.1.
+
 ### Codex CLI
+
+From the Codex docs. Not tested yet.
 
 ```bash
 codex mcp add google-slides -- node /path/to/google-slides-mcp/build/index.js
@@ -68,6 +78,8 @@ args = ["/path/to/google-slides-mcp/build/index.js"]
 ```
 
 ### Cursor
+
+From the Cursor docs. Not tested yet.
 
 Add the server to `~/.cursor/mcp.json` for all projects, or to `.cursor/mcp.json` for one project:
 
@@ -85,6 +97,8 @@ Add the server to `~/.cursor/mcp.json` for all projects, or to `.cursor/mcp.json
 
 ### Claude Desktop
 
+From the Claude Desktop docs. Not tested yet.
+
 Open **Settings → Developer → Edit Config**. The app opens `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS or `%APPDATA%\Claude\claude_desktop_config.json` on Windows. Add:
 
 ```json
@@ -99,6 +113,8 @@ Open **Settings → Developer → Edit Config**. The app opens `~/Library/Applic
 ```
 
 If the host cannot find `node`, use the absolute path from `which node` as `command`.
+
+Did you test an example on a host that is marked "Not tested yet"? Open an issue with the host version.
 
 ## First start
 
