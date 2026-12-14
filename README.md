@@ -41,21 +41,64 @@ Later sessions read the token store. No host JSON. No env.
    - Open [Clients](https://console.cloud.google.com/auth/clients). Click **Create Client**. Application type: **Desktop app**. Name: `Google Slides MCP Desktop`. Click **Create**.
    - Copy the client id and the client secret.
 5. Run `npm run start`. Paste the client id and the client secret. Finish Google consent. Then stop the process.
-6. Point the host at `node /path/to/google-slides-mcp/build/index.js`. Do not set env.
+6. Point the host at `node /path/to/google-slides-mcp/build/index.js`. Use one of the host examples below. Do not set env.
 
-Example host config:
+Replace `/path/to/google-slides-mcp` with the absolute path of your clone. Restart the host after you change its config.
+
+### Claude Code (without the plugin)
+
+```bash
+claude mcp add --scope user google-slides -- node /path/to/google-slides-mcp/build/index.js
+```
+
+Run `claude mcp list`. The `google-slides` line shows `✔ Connected`. Tested with Claude Code 2.1.346.
+
+### Codex CLI
+
+```bash
+codex mcp add google-slides -- node /path/to/google-slides-mcp/build/index.js
+```
+
+The command writes this table to `~/.codex/config.toml`. You can also write it yourself:
+
+```toml
+[mcp_servers.google-slides]
+command = "node"
+args = ["/path/to/google-slides-mcp/build/index.js"]
+```
+
+### Cursor
+
+Add the server to `~/.cursor/mcp.json` for all projects, or to `.cursor/mcp.json` for one project:
 
 ```json
-"google-slides-mcp": {
-  "transportType": "stdio",
-  "command": "node",
-  "args": [
-    "/path/to/google-slides-mcp/build/index.js"
-  ]
+{
+  "mcpServers": {
+    "google-slides": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/path/to/google-slides-mcp/build/index.js"]
+    }
+  }
 }
 ```
 
-Replace the path with the compiled `build/index.js` on your machine.
+### Claude Desktop
+
+Open **Settings → Developer → Edit Config**. The app opens `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS or `%APPDATA%\Claude\claude_desktop_config.json` on Windows. Add:
+
+```json
+{
+  "mcpServers": {
+    "google-slides": {
+      "command": "node",
+      "args": ["/path/to/google-slides-mcp/build/index.js"]
+    }
+  }
+}
+```
+
+If the host cannot find `node`, use the absolute path from `which node` as `command`.
 
 ## First start
 
