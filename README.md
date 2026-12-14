@@ -118,3 +118,13 @@ The process listens on stdio. Stderr prints `Google Slides MCP server running an
       - `slideId`: Object ID of the slide
       - `content`: All text extracted from the slide
       - `notes`: Speaker notes (if requested and available)
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Report a vulnerability through [SECURITY.md](SECURITY.md).
+
+## License
+
+Copyright (C) 2025 Matteo Antoci
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See [LICENSE](LICENSE).

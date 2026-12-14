@@ -1,10 +1,23 @@
 {
   "name": "google-slides-mcp",
-  "version": "0.1.0",
-  "description": "MCP server for Google Slides integration",
-  "keywords": [],
-  "license": "ISC",
-  "author": "",
+  "version": "0.2.0",
+  "description": "MCP server for the Google Slides API",
+  "keywords": [
+    "claude",
+    "google-slides",
+    "mcp",
+    "model-context-protocol"
+  ],
+  "homepage": "https://github.com/matteoantoci/google-slides-mcp",
+  "bugs": {
+    "url": "https://github.com/matteoantoci/google-slides-mcp/issues"
+  },
+  "license": "GPL-3.0-or-later",
+  "author": "Matteo Antoci (https://github.com/matteoantoci)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matteoantoci/google-slides-mcp.git"
+  },
   "type": "module",
   "main": "build/index.js",
   "scripts": {
