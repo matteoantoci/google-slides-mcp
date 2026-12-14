@@ -112,6 +112,10 @@ The process writes the Google credential to the token store. It tries the OS key
 
 Later starts use the store. No browser.
 
+Each start asks Google for an access token. If Google rejects the stored refresh token (`invalid_grant`), the process opens consent again with the stored client id and client secret. You do not paste them again.
+
+Google expires refresh tokens after 7 days while the OAuth app is in **Testing** status. To keep a token longer, open [Audience](https://console.cloud.google.com/auth/audience) and click **Publish app**. If a tool returns `invalid_grant` in a running session, restart the MCP server.
+
 `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REFRESH_TOKEN` can override one field. They are never required. If env supplies a missing field, the process writes the merged credential to the store.
 
 ## Run without a host
