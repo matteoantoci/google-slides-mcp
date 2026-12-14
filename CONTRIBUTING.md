@@ -14,7 +14,7 @@ Remove client secrets, refresh tokens, and presentation ids before you post.
 
 ## Set up
 
-1. Install Node.js 20 or later.
+1. Install Node.js 22.18 or later. The server itself runs on Node.js 20.
 2. Run `npm install`. The install adds a pre-commit hook.
 3. Run `npm run build`.
 4. Follow the README to create a Desktop OAuth client for your own tests.
@@ -26,7 +26,7 @@ Remove client secrets, refresh tokens, and presentation ids before you post.
 3. Keep one change per pull request.
 4. Update `README.md` when a tool name, an input, or an output changes.
 
-CI runs the same check and a build on Node.js 20, 22, and 24.
+CI runs the same check on Node.js 24, and a build on Node.js 20, 22, and 24. The check tools need Node.js 22.18 or later.
 
 ## Add a tool
 
