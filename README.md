@@ -59,7 +59,7 @@ Run `claude mcp list`. The `google-slides` line shows `✔ Connected`. Tested wi
 o2ctl mcp mount google-slides -- node /path/to/google-slides-mcp/build/index.js
 ```
 
-The mount lasts for the current session. The command prints `mounted google-slides (stdio, connected): 6 tools`. Tested with omp 19.6.1.
+The mount lasts for the current session. The command prints `mounted google-slides (stdio, connected): 6 tools`. Tested with the omp 19.6.1 CLI and its 19.5.0 worker daemon, which ran the server.
 
 ### Codex CLI
 
