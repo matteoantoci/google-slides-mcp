@@ -1,7 +1,7 @@
 {
   "name": "google-slides-mcp",
   "displayName": "Google Slides MCP",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Create and edit Google Slides from Claude Code.",
   "author": {
     "name": "Matteo Antoci",

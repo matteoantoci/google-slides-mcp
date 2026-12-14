@@ -2,6 +2,8 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { google } from 'googleapis';
+import { readFileSync } from 'node:fs';
+import { z } from 'zod';
 import { resolveGoogleCredential } from './auth/resolveCredential.js';
 import { setupToolHandlers } from './serverHandlers.js';
 import type { GoogleCredential } from './auth/credential.js';
@@ -18,10 +20,14 @@ const googleClients = (credential: GoogleCredential): GoogleClients => {
   };
 };
 
+const { version } = z
+  .object({ version: z.string() })
+  .parse(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')));
+
 const buildServer = (credential: GoogleCredential): McpServer => {
   const server = new McpServer({
     name: 'google-slides-mcp',
-    version: '0.1.0',
+    version,
   });
   setupToolHandlers(server, googleClients(credential));
   return server;
