@@ -27,7 +27,8 @@
     "fmt:check": "oxfmt --check",
     "lint": "oxlint --type-aware",
     "typecheck": "tsc --noEmit",
-    "check": "npm run fmt:check && npm run lint && npm run typecheck",
+    "test": "tsc && node --test 'build/**/*.test.js'",
+    "check": "npm run fmt:check && npm run lint && npm run typecheck && npm test",
     "prepare": "simple-git-hooks"
   },
   "dependencies": {

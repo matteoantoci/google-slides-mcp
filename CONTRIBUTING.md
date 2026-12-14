@@ -21,10 +21,11 @@ Remove client secrets, refresh tokens, and presentation ids before you post.
 
 ## Before you open a pull request
 
-1. Run `npm run check`. It runs the formatter check, the linter, and the type check.
+1. Run `npm run check`. It runs the formatter check, the linter, the type check, and the tests.
 2. Run `npm run fmt` if the formatter check fails.
 3. Keep one change per pull request.
 4. Update `README.md` when a tool name, an input, or an output changes.
+5. Add tests next to the tool module as `<module>.test.ts`. `npm test` compiles them and runs them with `node --test`.
 
 CI runs the same check on Node.js 24, and a build on Node.js 20, 22, and 24. The check tools need Node.js 22.18 or later.
 
