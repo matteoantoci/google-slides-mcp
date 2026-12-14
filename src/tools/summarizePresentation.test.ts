@@ -21,10 +21,13 @@ const table = (...rows: string[][]): slides_v1.Schema$PageElement => ({
 const summarize = async (presentation: slides_v1.Schema$Presentation, includeNotes?: boolean) => {
   const slides = google.slides({ version: 'v1' });
   const get = mock.method(slides.presentations, 'get', async () => ({ data: presentation }));
-  const summary = await summarizePresentation.handler(slides, {
-    presentationId: 'deck-1',
-    ...(includeNotes === undefined ? {} : { include_notes: includeNotes }),
-  });
+  const summary = await summarizePresentation.handler(
+    { slides, drive: google.drive({ version: 'v3' }) },
+    {
+      presentationId: 'deck-1',
+      ...(includeNotes === undefined ? {} : { include_notes: includeNotes }),
+    }
+  );
   return { summary, get };
 };
 

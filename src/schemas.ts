@@ -1,3 +1,4 @@
+import { isAbsolute } from 'node:path';
 import { z } from 'zod';
 
 export const CreatePresentationArgsSchema = z.object({
@@ -23,6 +24,20 @@ export const GetPageArgsSchema = z.object({
   pageObjectId: z.string().min(1, { error: '"pageObjectId" (string) is required.' }),
 });
 export type GetPageArgs = z.infer<typeof GetPageArgsSchema>;
+
+export const EXPORT_MIME_TYPES = {
+  pdf: 'application/pdf',
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  odp: 'application/vnd.oasis.opendocument.presentation',
+  txt: 'text/plain',
+} as const;
+
+export const ExportPresentationArgsSchema = z.object({
+  presentationId: z.string().min(1, { error: '"presentationId" (string) is required.' }),
+  format: z.enum(['pdf', 'pptx', 'odp', 'txt']).default('pdf'),
+  outputPath: z.string().refine(isAbsolute, { error: '"outputPath" must be an absolute file path.' }),
+});
+export type ExportPresentationArgs = z.infer<typeof ExportPresentationArgsSchema>;
 
 export const SummarizePresentationArgsSchema = z.object({
   presentationId: z.string().min(1, { error: '"presentationId" (string) is required.' }),

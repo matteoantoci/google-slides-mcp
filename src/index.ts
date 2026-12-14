@@ -1,20 +1,21 @@
 #!/usr/bin/env node
 import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
-import { google, type slides_v1 } from 'googleapis';
+import { google } from 'googleapis';
 import { resolveGoogleCredential } from './auth/resolveCredential.js';
 import { setupToolHandlers } from './serverHandlers.js';
 import type { GoogleCredential } from './auth/credential.js';
+import type { GoogleClients } from './utils/tool.js';
 
-const slidesClient = (credential: GoogleCredential): slides_v1.Slides => {
-  const oauth2Client = new google.auth.OAuth2(credential.clientId, credential.clientSecret);
-  oauth2Client.setCredentials({
+const googleClients = (credential: GoogleCredential): GoogleClients => {
+  const auth = new google.auth.OAuth2(credential.clientId, credential.clientSecret);
+  auth.setCredentials({
     refresh_token: credential.refreshToken,
   });
-  return google.slides({
-    version: 'v1',
-    auth: oauth2Client,
-  });
+  return {
+    slides: google.slides({ version: 'v1', auth }),
+    drive: google.drive({ version: 'v3', auth }),
+  };
 };
 
 const buildServer = (credential: GoogleCredential): McpServer => {
@@ -22,7 +23,7 @@ const buildServer = (credential: GoogleCredential): McpServer => {
     name: 'google-slides-mcp',
     version: '0.1.0',
   });
-  setupToolHandlers(server, slidesClient(credential));
+  setupToolHandlers(server, googleClients(credential));
   return server;
 };
 

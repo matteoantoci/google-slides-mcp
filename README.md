@@ -119,6 +119,14 @@ The process listens on stdio. Stderr prints `Google Slides MCP server running an
       - `content`: All text extracted from the slide
       - `notes`: Speaker notes (if requested and available)
 
+- **`export_presentation`**: Exports a presentation to a local file through the Google Drive API.
+  - **Input:**
+    - `presentationId` (string, required): The ID of the presentation to export.
+    - `format` (string, optional): `pdf`, `pptx`, `odp`, or `txt`. Defaults to `pdf`.
+    - `outputPath` (string, required): An absolute path for the new file. The parent folder must exist. The tool does not overwrite an existing file.
+  - **Output:** JSON object with `path`, `mimeType`, and `bytes`.
+  - Google limits exported content to 10 MB.
+
 ## Contributing
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md). Report a vulnerability through [SECURITY.md](SECURITY.md).
